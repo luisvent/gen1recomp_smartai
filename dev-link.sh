@@ -8,7 +8,15 @@
 # edits here take effect in the game with no copying -- F5 reloads them.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-GAME="${1:-${GEN1RECOMP:-$HERE/../gen1recomp}}"
+GAME="${1:-${GEN1RECOMP:-}}"
+
+# No path given: find a checkout beside us.  The folder does not have to be
+# called "gen1recomp" -- src/core/Data.lua is what identifies one.
+if [ -z "$GAME" ]; then
+  for dir in "$HERE"/../*/; do
+    if [ -f "$dir/src/core/Data.lua" ]; then GAME="${dir%/}"; break; fi
+  done
+fi
 
 [ -f "$GAME/src/core/Data.lua" ] || {
   echo "not a gen1recomp checkout: $GAME" >&2; exit 1; }

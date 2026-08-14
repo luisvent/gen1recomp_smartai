@@ -190,9 +190,14 @@ So development needs a gen1recomp checkout beside this one:
 
 ```
 Development/
-  gen1recomp/     <- the game
-  smart_ai/       <- this repo
+  gen1recomp/            <- the game
+  gen1recomp_smartai/    <- this repo
 ```
+
+Neither folder name matters. Both `dev-link.sh` and the test bootstrap
+identify a checkout by looking for `src/core/Data.lua`, and fall back to
+scanning the parent directory — so a rename does not quietly turn every suite
+into a skip.
 
 ### Link it into the game
 

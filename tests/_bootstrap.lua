@@ -49,8 +49,14 @@ function Bootstrap.findGame()
   local env = os.getenv("GEN1RECOMP")
   if env then candidates[#candidates + 1] = env end
 
-  candidates[#candidates + 1] = "../gen1recomp"
-  candidates[#candidates + 1] = "../../gen1recomp"
+  -- Common sibling names.  The checkout does not have to be called
+  -- "gen1recomp" -- what identifies it is src/core/Data.lua, checked below --
+  -- but naming the usual ones first avoids a directory scan in the common
+  -- case.
+  for _, name in ipairs({ "gen1recomp", "gen1recomp_smartai", "pokemon-love2d" }) do
+    candidates[#candidates + 1] = "../" .. name
+    candidates[#candidates + 1] = "../../" .. name
+  end
 
   -- symlinked into gen1recomp/mods/smart_ai -> walk up to the game root
   local dir = scriptDir()
@@ -64,6 +70,19 @@ function Bootstrap.findGame()
   for _, path in ipairs(candidates) do
     if isGameRoot(path) then return path end
   end
+
+  -- Last resort: scan the parent directory for anything that looks like a
+  -- checkout.  Folder names drift (this repo has already been renamed once),
+  -- and a rename should not silently turn every suite into a skip.
+  local pipe = io.popen('ls -1 .. 2>/dev/null')
+  if pipe then
+    for name in pipe:lines() do
+      local path = "../" .. name
+      if isGameRoot(path) then pipe:close() return path end
+    end
+    pipe:close()
+  end
+
   return nil
 end
 
