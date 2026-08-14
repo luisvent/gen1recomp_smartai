@@ -20,3 +20,15 @@ tests/smart_ai_strategy_test.lua
 tests/_bootstrap.lua
 run-tests.sh
 dev-link.sh
+
+# The game writes these into its working directory, which is this folder when
+# the repo is symlinked into mods/.  They are gitignored too, but pack reads
+# the filesystem -- so without these lines a stray save file ships in the
+# package.
+options.lua
+options.lua.bak
+options.lua.tmp
+save.lua
+save.lua.bak
+save.lua.tmp
+mod_option_schemas.json
