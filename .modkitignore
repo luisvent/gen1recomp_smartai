@@ -32,3 +32,9 @@ save.lua
 save.lua.bak
 save.lua.tmp
 mod_option_schemas.json
+
+# NOTE: do not build a .modpkg INSIDE this folder.  pack reads the filesystem
+# rather than git, and .modkitignore matches exact paths rather than globs, so
+# a versioned archive left here is swept into the NEXT build -- 7 files
+# instead of 6.  Build to a path outside the repo:
+#   modkit.py pack . -o ../smart_ai-1.4.0.modpkg
