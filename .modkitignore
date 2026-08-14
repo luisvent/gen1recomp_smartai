@@ -1,0 +1,22 @@
+# Kept out of the distributed package. These suites require engine modules
+# (src.battle.TrainerAI, src.battle.TypeChart, tests.modkit), which is an
+# MK006 private-require finding against the shipped archive -- and pack runs
+# validate --strict, so a warning refuses the package. They run from the repo
+# (luajit tests/run_modkit.lua globs mods/<id>/tests/), never from the package.
+#
+# Entries are exact mod-relative paths, not directory prefixes.
+tests/_arena.lua
+tests/_teamarena.lua
+tests/_scenarios.lua
+tests/smart_ai_test.lua
+tests/smart_ai_vs_vanilla_test.lua
+tests/smart_ai_baseline_test.lua
+tests/_engine.lua
+tests/smart_ai_engine_test.lua
+tests/smart_ai_moves_test.lua
+tests/smart_ai_compare_test.lua
+tests/smart_ai_knowledge_test.lua
+tests/smart_ai_strategy_test.lua
+tests/_bootstrap.lua
+run-tests.sh
+dev-link.sh

@@ -1,0 +1,32 @@
+-- Sharing metadata (25-community-and-ecosystem.md 3.2).  Read by tooling
+-- and the manager detail pane; never by the loader's merge.
+return {
+  summary = "Trainers read type matchups and predicted damage instead of guessing.",
+  author = "Luis Ventura",
+  tags = { "battle", "ai", "difficulty", "hardcore" },
+  differences = {
+    changed = {
+      "every trainer picks moves by predicted damage, weighted by accuracy and type effectiveness",
+      "AI SKILL = brutal prefers a guaranteed KO over a larger average hit",
+    },
+    added = {
+      "AI SKILL option (faithful / sharp / brutal); faithful restores vanilla AI exactly",
+      "AI FORESIGHT option (blind / scouting / omniscient) controlling what the AI may KNOW",
+      "proactive switching under scouting/omniscient: an outmatched mon retreats for a better matchup",
+      "battle memory: the AI tracks how you play this battle and adapts -- it stops switching against a rotation-heavy player, and sends back mons you fled from",
+    },
+    known = {
+      "wild battles are untouched -- the brain seam is per-trainer by design",
+      "AI FORESIGHT defaults to blind: the AI reads only the mon in front of it, never your bench",
+      "omniscient foresight reads your benched team, which no human opponent could see -- it is opt-in for a reason",
+      "scouting is currently treated as omniscient; per-battle reveal tracking is not implemented yet",
+      "switching is foresight-gated: blind never switches, which keeps it identical to its pinned baseline",
+      "item use is untouched -- each trainer's vanilla ai_classes record still owns it",
+      "damage prediction assumes an average roll and no crit, so it can misrank two moves within ~15% of each other",
+    },
+  },
+  credits = {
+    { who = "pret/pokered", for_ = "engine/battle/trainer_ai.asm, the AI this replaces" },
+  },
+  compat = { engine = ">=1.0.0 <2.0.0", modApi = 2 },
+}

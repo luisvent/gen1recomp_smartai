@@ -1,0 +1,20 @@
+{
+  "id": "smart_ai",
+  "name": "Smart Ai",
+  "version": "1.4.0",
+  "api": 2,
+  "entry": "main.lua",
+  "profile": "overhaul",
+  "game_version": ">=0.0.0-dev <1.0.0",
+  "category": "GAMEPLAY",
+  "priority": 100,
+  "dependencies": [],
+  "optional_dependencies": [],
+  "conflicts": [],
+  "incompatible": [],
+  "games": [
+    "gen1"
+  ],
+  "experimental": false,
+  "description": "Trainer AI that reads type matchups and predicted damage instead of vanilla's blind +/-1 move scoring."
+}

@@ -1,0 +1,8 @@
+# The game writes save/option files into its working directory.  When this
+# repo is symlinked into gen1recomp/mods/ those can land here.
+options.lua
+options.lua.*
+save.lua
+save.lua.*
+mod_option_schemas.json
+*.modpkg
