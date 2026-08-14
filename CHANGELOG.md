@@ -3,6 +3,39 @@
 All notable changes to this mod are documented here, following
 [keep a changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.4.0] - 2026-08-14
+
+### Added
+
+- **`AI STRATEGY` option** (default off). The tactical AI is untouched when it
+  is off -- verified by a gate test that runs a spread of positions both ways
+  and requires identical decisions.
+- **Battle plan**: scores every one of the AI's Pokemon against every one of
+  yours, identifies which of its team beats the most of yours (the win
+  condition) and which loses to the most (the liability). Cached on the battle
+  and rebuilt every 3 turns rather than per decision.
+- **Protect the win condition**: the AI no longer spends its one answer on a
+  fight something else on the bench can take. It still uses it when nothing
+  else can do the job -- protection is not hoarding.
+- **Sacrifice**: when a Pokemon dies next turn regardless and cannot win its
+  race, its damage is worth nothing -- the fight moves on either way. The AI
+  now spends it on something LASTING (a status, an Explosion, a stat drop)
+  instead of throwing a doomed attack. Only when the move would actually land:
+  a status the target already carries buys nothing.
+
+Kept separate from `AI FORESIGHT` on purpose. Foresight is what the AI may
+KNOW; strategy is what it does with it.
+
+### Changed
+
+- The mod is now its own repository. `main.lua` requires nothing from the
+  engine, so the package is self-contained; the tests still drive the real
+  `BattleState` and are wired up by `tests/_bootstrap.lua`, which finds a
+  gen1recomp checkout by content rather than by folder name.
+- `README.md` and `mod.card` rewritten -- both still documented the removed
+  `AI SKILL` option, a three-value `AI FORESIGHT`, and the `trainer.brain`
+  attachment that the `battle.enemy_action` hook replaced.
+
 ## [1.3.0] - 2026-08-12
 
 ### Fixed
